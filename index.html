@@ -328,21 +328,31 @@
 
             <div class="project">
                 <div class="project-header">
-                    <div class="project-name">EV Smart Charging System</div>
+                    <div class="project-name">ESP32 CAN Bus Firmware</div>
                 </div>
-                <div class="project-tech">C++ · Python · FastAPI · Arduino/ESP-IDF · CAN bus (TWAI) · BLE/NimBLE · MQTT · asyncio</div>
+                <div class="project-tech">C++ · Arduino/ESP-IDF · TWAI (CAN bus) · BLE/NimBLE · MQTT · OTA</div>
                 <div class="project-desc">
-                    End-to-end charging automation for a Nissan Leaf. ESP32 firmware reads battery pack voltage, current, and SoC directly from 11 CAN bus frame IDs, queries an OBD2 BLE adapter for odometer data, and publishes over MQTT with OTA update support. A Python service fetches Estonian spot electricity prices (Elering API), picks the cheapest charging window before a user-set deadline, and controls a Shelly smart plug via its WebSocket API. Web dashboard with real-time energy logging to SQLite.
+                    Two ESP32 boards (LILYGO T-CAN485) reading automotive CAN bus data. One listens to 11 targeted frame IDs on a Nissan Leaf — pack voltage, current, SoC, gear selector, OBC status — and queries an OBD2 BLE adapter via NimBLE for odometer and speed. The other reads a Nibe F470 heat pump via nibegw. Both publish to MQTT. OTA is power-aware: the board deep-sleeps normally; an MQTT command opens a 3-minute ArduinoOTA window, then it resumes sleep.
                 </div>
             </div>
 
             <div class="project">
                 <div class="project-header">
-                    <div class="project-name">Homelab Stack</div>
+                    <div class="project-name">Home Energy Management</div>
                 </div>
-                <div class="project-tech">Docker Compose · Go · Caddy · Prometheus · Grafana · Loki · SOPS/age · WireGuard · Cloudflare Tunnel</div>
+                <div class="project-tech">Python · FastAPI · asyncio · SQLite · MQTT · Shelly API · Elering API</div>
                 <div class="project-desc">
-                    Modular self-hosted infrastructure on a Raspberry Pi 5. A Go CLI tool decrypts SOPS/age secrets to a transient .env, runs docker compose, then wipes it. Stack includes Gitea, Caddy reverse proxy, WireGuard VPN, Cloudflare Tunnel for public endpoints, and a full Prometheus + Grafana + Loki observability setup.
+                    Price-aware home energy automation. A FastAPI service reads EV battery state and heat pump status from MQTT, fetches Estonian spot electricity prices from the Elering API, and schedules charging and heating windows in the cheapest hours before user-set deadlines. Controls a Shelly smart plug and reads a Shelly Pro 3EM energy monitor via WebSocket. Web dashboard with real-time power logging to SQLite. Runs as systemd services on an ARM64 board.
+                </div>
+            </div>
+
+            <div class="project">
+                <div class="project-header">
+                    <div class="project-name">Homelab</div>
+                </div>
+                <div class="project-tech">Docker Compose · Go · Tailscale · Caddy · Prometheus · Grafana · Loki · SOPS/age · Home Assistant · Zigbee2MQTT</div>
+                <div class="project-desc">
+                    Five-node homelab meshed via Tailscale. Pi 5 runs the Docker stack: Gitea, Caddy, WireGuard, Prometheus/Grafana/Loki, and ChirpStack LoRaWAN. A separate ARM64 board runs Home Assistant with Zigbee2MQTT, Mosquitto, and Shelly integrations. Pi 2 handles DNS. A Go CLI tool decrypts SOPS/age secrets to a transient .env, runs docker compose, then deletes it.
                 </div>
             </div>
 
@@ -433,7 +443,7 @@
             <div class="achievements">
                 <span class="badge">National Latte Art Champion 2017 & 2020</span>
                 <span class="badge">Lead Judge — National Barista Championships</span>
-                <span class="badge">Linux daily driver (Arch)</span>
+
             </div>
         </section>
 
