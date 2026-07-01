@@ -289,7 +289,7 @@
         <section>
             <h2>About</h2>
             <p style="font-size: 15px; color: #374151; max-width: 640px;">
-                Software engineering student at kood/Jõhvi (graduating 2026) with five years of running my own businesses before switching to code. I'm strongest at product thinking, system design, and shipping across the full stack — from Android apps to real-time multiplayer games to full-stack platforms.
+                kood/Jõhvi graduate (2026). Before code, I ran a cafe for four years and built a wholesale chai brand from scratch. I tend to build tools for problems I'm actually having.
             </p>
         </section>
 
@@ -298,7 +298,7 @@
             <div class="skills-grid">
                 <div class="skill-group">
                     <h3>Languages</h3>
-                    <p>JavaScript, Python · working knowledge of TypeScript, Kotlin, Java, Go</p>
+                    <p>JavaScript, Python, Kotlin, Java · working knowledge of Go, TypeScript, C++</p>
                 </div>
                 <div class="skill-group">
                     <h3>Frontend & Mobile</h3>
@@ -306,11 +306,15 @@
                 </div>
                 <div class="skill-group">
                     <h3>Backend</h3>
-                    <p>Spring Boot, Node.js, Express, REST APIs, WebSockets</p>
+                    <p>Spring Boot, Node.js, Express, FastAPI, REST APIs, WebSockets, MQTT</p>
                 </div>
                 <div class="skill-group">
                     <h3>Databases & Infrastructure</h3>
-                    <p>PostgreSQL, SQLite, Docker, Firebase, Socket.IO</p>
+                    <p>PostgreSQL, SQLite, Docker, Prometheus/Grafana/Loki, SOPS/age</p>
+                </div>
+                <div class="skill-group">
+                    <h3>Embedded</h3>
+                    <p>ESP32, CAN bus (TWAI), BLE/NimBLE, Arduino/ESP-IDF, OTA updates</p>
                 </div>
                 <div class="skill-group">
                     <h3>Systems</h3>
@@ -324,41 +328,21 @@
 
             <div class="project">
                 <div class="project-header">
-                    <div class="project-name"><a href="https://github.com/Pilves/synapse" target="_blank">Synapse</a></div>
+                    <div class="project-name">EV Smart Charging System</div>
                 </div>
-                <div class="project-tech">Kotlin · Jetpack Compose · Material 3 · OkHttp</div>
+                <div class="project-tech">C++ · Python · FastAPI · Arduino/ESP-IDF · CAN bus (TWAI) · BLE/NimBLE · MQTT · asyncio</div>
                 <div class="project-desc">
-                    Android overlay app for capturing handwriting and transcribing it to Obsidian via LLM. Floating canvas over any app, stroke chunking, Catmull-Rom smoothing, palm rejection. Supports Gemini, Claude, OpenAI, and local Ollama. Encrypted API key storage, offline sync queue. Published on GitHub with releases.
+                    End-to-end charging automation for a Nissan Leaf. ESP32 firmware reads battery pack voltage, current, and SoC directly from 11 CAN bus frame IDs, queries an OBD2 BLE adapter for odometer data, and publishes over MQTT with OTA update support. A Python service fetches Estonian spot electricity prices (Elering API), picks the cheapest charging window before a user-set deadline, and controls a Shelly smart plug via its WebSocket API. Web dashboard with real-time energy logging to SQLite.
                 </div>
             </div>
 
             <div class="project">
                 <div class="project-header">
-                    <div class="project-name"><a href="https://github.com/Pilves/parem-launcher" target="_blank">Parem Launcher</a></div>
+                    <div class="project-name">Homelab Stack</div>
                 </div>
-                <div class="project-tech">Kotlin · Jetpack Compose · Android</div>
+                <div class="project-tech">Docker Compose · Go · Caddy · Prometheus · Grafana · Loki · SOPS/age · WireGuard · Cloudflare Tunnel</div>
                 <div class="project-desc">
-                    Heavily extended Android launcher fork. Digital wellbeing suite: focus mode with app blocking, screen time graphs, gesture shortcuts (draw letters to launch apps), multi-widget system, icon packs, weather, settings backup/restore.
-                </div>
-            </div>
-
-            <div class="project">
-                <div class="project-header">
-                    <div class="project-name"><a href="https://github.com/Pilves/web-game" target="_blank">Lights Out</a></div>
-                </div>
-                <div class="project-tech">Node.js · Express · Socket.IO · Web Audio API</div>
-                <div class="project-desc">
-                    Real-time multiplayer stealth brawler for 2-4 players. Server-authoritative physics at 60Hz, client prediction, spatial audio, DOM-based rendering with object pooling. Room codes, lobby system, sudden death. Deployed with Docker.
-                </div>
-            </div>
-
-            <div class="project">
-                <div class="project-header">
-                    <div class="project-name"><a href="https://github.com/Pilves/MatchMe" target="_blank">MatchMe</a></div>
-                </div>
-                <div class="project-tech">Java 17 · Spring Boot 3 · React 19 · Redux · PostgreSQL · WebSockets</div>
-                <div class="project-desc">
-                    Full-stack recommendation platform. Weighted matching algorithm, real-time chat via STOMP/SockJS, JWT auth, typing indicators, online presence, and profile image uploads.
+                    Modular self-hosted infrastructure on a Raspberry Pi 5. A Go CLI tool decrypts SOPS/age secrets to a transient .env, runs docker compose, then wipes it. Stack includes Gitea, Caddy reverse proxy, WireGuard VPN, Cloudflare Tunnel for public endpoints, and a full Prometheus + Grafana + Loki observability setup.
                 </div>
             </div>
 
@@ -368,17 +352,17 @@
                 </div>
                 <div class="project-tech">TypeScript · Node.js · Docker</div>
                 <div class="project-desc">
-                    Admin dashboard for my sticky chai business. Ingredient cost tracking with batch weight calculation, supplies inventory, editable pricing and labor settings. Production pipeline from sourcing to per-kilo cost breakdown.
+                    Internal tool I built to run my sticky chai business. Ingredient cost tracking with batch weight calculation, supplies inventory, editable pricing and labor settings. Production pipeline from sourcing through to per-kilo cost breakdown. Replaced a mess of spreadsheets and is used daily.
                 </div>
             </div>
 
             <div class="project">
                 <div class="project-header">
-                    <div class="project-name"><a href="https://github.com/Pilves/sleep" target="_blank">Sleep Platform</a></div>
+                    <div class="project-name"><a href="https://github.com/Pilves/synapse" target="_blank">Synapse</a></div>
                 </div>
-                <div class="project-tech">Svelte · Node.js · Docker · PostgreSQL</div>
+                <div class="project-tech">Kotlin · Jetpack Compose · Android</div>
                 <div class="project-desc">
-                    Sleep tracking app across three repos. Svelte SPA with data visualization, Node.js REST API, and a Dockerized "Sleep Olympics" social competition layer.
+                    Android overlay app that captures handwriting and transcribes it to Obsidian via LLM. Floating canvas over any app, Catmull-Rom stroke smoothing, palm rejection, Mermaid diagram conversion from hand-drawn flowcharts. Supports Gemini, Claude, OpenAI, and local Ollama with separate providers for vision vs. text. AES-256-GCM encrypted key storage, offline retry queue.
                 </div>
             </div>
 
@@ -421,13 +405,6 @@
                 </ul>
             </div>
 
-            <div class="entry">
-                <div class="entry-header">
-                    <span class="entry-title">Barista — Bear With Me Coffee</span>
-                    <span class="entry-meta">2023 · Hobart, Australia</span>
-                </div>
-                <div class="entry-subtitle">Specialty coffee service in a high-volume Australian café</div>
-            </div>
         </section>
 
         <section>
@@ -435,9 +412,9 @@
             <div class="edu-entry">
                 <div class="entry-header">
                     <span class="entry-title">Full Stack Engineering — kood/Jõhvi</span>
-                    <span class="entry-meta">2024 – 2026 (expected)</span>
+                    <span class="entry-meta">2024 – 2026</span>
                 </div>
-                <div class="entry-subtitle">Intensive peer-to-peer coding program (42/Ecole 42 model). All projects go through mandatory peer code reviews and audits.</div>
+                <div class="entry-subtitle">Intensive peer-to-peer coding program (42/École 42 model). All projects go through mandatory peer code reviews and audits.</div>
             </div>
         </section>
 
@@ -456,7 +433,6 @@
             <div class="achievements">
                 <span class="badge">National Latte Art Champion 2017 & 2020</span>
                 <span class="badge">Lead Judge — National Barista Championships</span>
-                <span class="badge">Custom keyboard firmware (QMK/ZMK)</span>
                 <span class="badge">Linux daily driver (Arch)</span>
             </div>
         </section>
