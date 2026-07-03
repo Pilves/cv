@@ -1,452 +1,547 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Patrick Paidla — Software Developer</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+      @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap");
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
-        :root {
-            --bg: #ffffff;
-            --text: #1a1a1a;
-            --muted: #64748b;
-            --accent: #2563eb;
-            --border: #e2e8f0;
-            --section-bg: #f8fafc;
-        }
+      :root {
+        --bg: #ffffff;
+        --text: #1a1a1a;
+        --muted: #64748b;
+        --accent: #2563eb;
+        --border: #e2e8f0;
+        --section-bg: #f8fafc;
+      }
 
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        color: var(--text);
+        background: #f1f5f9;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .page {
+        max-width: 800px;
+        margin: 0 auto;
+        background: var(--bg);
+        min-height: 100vh;
+      }
+
+      @media print {
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            color: var(--text);
-            background: #f1f5f9;
-            line-height: 1.6;
-            -webkit-font-smoothing: antialiased;
+          background: white;
         }
-
         .page {
-            max-width: 800px;
-            margin: 0 auto;
-            background: var(--bg);
-            min-height: 100vh;
+          margin: 0;
+          box-shadow: none;
         }
-
-        @media print {
-            body { background: white; }
-            .page { margin: 0; box-shadow: none; }
-            .project, .entry, .edu-entry { break-inside: avoid; }
-        }
-
-        @media screen and (min-width: 801px) {
-            body { padding: 40px 20px; }
-            .page {
-                border-radius: 8px;
-                box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-                min-height: auto;
-            }
-        }
-
-        header {
-            padding: 36px 48px 28px;
-            border-bottom: 2px solid var(--text);
-        }
-
-        header h1 {
-            font-size: 32px;
-            font-weight: 700;
-            letter-spacing: -0.5px;
-            margin-bottom: 4px;
-        }
-
-        header .role {
-            font-size: 16px;
-            color: var(--muted);
-            font-weight: 500;
-            margin-bottom: 10px;
-        }
-
-        .contact-row {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px 20px;
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .contact-row a {
-            color: var(--accent);
-            text-decoration: none;
-        }
-
-        .contact-row a:hover {
-            text-decoration: underline;
-        }
-
-        section {
-            padding: 22px 48px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        section:last-of-type {
-            border-bottom: none;
-            padding-bottom: 28px;
-        }
-
-        section h2 {
-            font-size: 13px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1.5px;
-            color: var(--muted);
-            margin-bottom: 14px;
-        }
-
-        .entry {
-            margin-bottom: 16px;
-        }
-
-        .entry:last-child {
-            margin-bottom: 0;
-        }
-
-        .entry-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 4px 16px;
-            margin-bottom: 4px;
-        }
-
-        .entry-title {
-            font-size: 16px;
-            font-weight: 600;
-        }
-
-        .entry-meta {
-            font-size: 14px;
-            color: var(--muted);
-        }
-
-        .entry-subtitle {
-            font-size: 14px;
-            color: var(--muted);
-            margin-bottom: 8px;
-        }
-
-        .entry ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        .entry ul li {
-            font-size: 14px;
-            padding-left: 16px;
-            position: relative;
-            margin-bottom: 4px;
-            color: #374151;
-        }
-
-        .entry ul li::before {
-            content: "\2013";
-            position: absolute;
-            left: 0;
-            color: var(--muted);
-        }
-
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 16px;
-        }
-
-        .skill-group h3 {
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 6px;
-        }
-
-        .skill-group p {
-            font-size: 14px;
-            color: #374151;
-            line-height: 1.5;
-        }
-
-        .project {
-            margin-bottom: 14px;
-            padding: 12px 16px;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            background: var(--section-bg);
-        }
-
-        .project:last-child {
-            margin-bottom: 0;
-        }
-
-        .project-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: baseline;
-            flex-wrap: wrap;
-            gap: 4px 12px;
-        }
-
-        .project-name {
-            font-size: 15px;
-            font-weight: 600;
-            margin-bottom: 2px;
-        }
-
-        .project-name a {
-            color: inherit;
-            text-decoration: none;
-        }
-
-        .project-name a:hover {
-            color: var(--accent);
-        }
-
-        .project-tech {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 12px;
-            color: var(--accent);
-            margin-bottom: 6px;
-        }
-
-        .project-desc {
-            font-size: 14px;
-            color: #374151;
-        }
-
-        .lang-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .lang-tag {
-            font-size: 14px;
-            padding: 4px 12px;
-            border: 1px solid var(--border);
-            border-radius: 4px;
-            background: var(--section-bg);
-        }
-
-        .lang-tag .level {
-            color: var(--muted);
-            font-size: 12px;
-        }
-
+        .project,
+        .entry,
         .edu-entry {
-            margin-bottom: 12px;
+          break-inside: avoid;
         }
+      }
 
-        .edu-entry:last-child {
-            margin-bottom: 0;
+      @media screen and (min-width: 801px) {
+        body {
+          padding: 40px 20px;
         }
+        .page {
+          border-radius: 8px;
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+          min-height: auto;
+        }
+      }
 
-        .achievements {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
+      header {
+        padding: 36px 48px 28px;
+        border-bottom: 2px solid var(--text);
+      }
 
-        .badge {
-            font-size: 13px;
-            padding: 6px 14px;
-            border-radius: 4px;
-            background: var(--section-bg);
-            border: 1px solid var(--border);
-        }
+      header h1 {
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: -0.5px;
+        margin-bottom: 4px;
+      }
 
-        @media (max-width: 600px) {
-            header { padding: 32px 24px 28px; }
-            section { padding: 24px; }
-            header h1 { font-size: 26px; }
-            .entry-header { flex-direction: column; }
-            .project-header { flex-direction: column; }
-            .skills-grid { grid-template-columns: 1fr; }
+      header .role {
+        font-size: 16px;
+        color: var(--muted);
+        font-weight: 500;
+        margin-bottom: 10px;
+      }
+
+      .contact-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .contact-row a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .contact-row a:hover {
+        text-decoration: underline;
+      }
+
+      section {
+        padding: 22px 48px;
+        border-bottom: 1px solid var(--border);
+      }
+
+      section:last-of-type {
+        border-bottom: none;
+        padding-bottom: 28px;
+      }
+
+      section h2 {
+        font-size: 13px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        color: var(--muted);
+        margin-bottom: 14px;
+      }
+
+      .entry {
+        margin-bottom: 16px;
+      }
+
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .entry-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 16px;
+        margin-bottom: 4px;
+      }
+
+      .entry-title {
+        font-size: 16px;
+        font-weight: 600;
+      }
+
+      .entry-meta {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .entry-subtitle {
+        font-size: 14px;
+        color: var(--muted);
+        margin-bottom: 8px;
+      }
+
+      .entry ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .entry ul li {
+        font-size: 14px;
+        padding-left: 16px;
+        position: relative;
+        margin-bottom: 4px;
+        color: #374151;
+      }
+
+      .entry ul li::before {
+        content: "\2013";
+        position: absolute;
+        left: 0;
+        color: var(--muted);
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+      }
+
+      .skill-group h3 {
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 6px;
+      }
+
+      .skill-group p {
+        font-size: 14px;
+        color: #374151;
+        line-height: 1.5;
+      }
+
+      .project {
+        margin-bottom: 14px;
+        padding: 12px 16px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--section-bg);
+      }
+
+      .project:last-child {
+        margin-bottom: 0;
+      }
+
+      .project-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+      }
+
+      .project-name {
+        font-size: 15px;
+        font-weight: 600;
+        margin-bottom: 2px;
+      }
+
+      .project-name a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .project-name a:hover {
+        color: var(--accent);
+      }
+
+      .project-tech {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 12px;
+        color: var(--accent);
+        margin-bottom: 6px;
+      }
+
+      .project-desc {
+        font-size: 14px;
+        color: #374151;
+      }
+
+      .lang-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .lang-tag {
+        font-size: 14px;
+        padding: 4px 12px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        background: var(--section-bg);
+      }
+
+      .lang-tag .level {
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .edu-entry {
+        margin-bottom: 12px;
+      }
+
+      .edu-entry:last-child {
+        margin-bottom: 0;
+      }
+
+      .achievements {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .badge {
+        font-size: 13px;
+        padding: 6px 14px;
+        border-radius: 4px;
+        background: var(--section-bg);
+        border: 1px solid var(--border);
+      }
+
+      @media (max-width: 600px) {
+        header {
+          padding: 32px 24px 28px;
         }
+        section {
+          padding: 24px;
+        }
+        header h1 {
+          font-size: 26px;
+        }
+        .entry-header {
+          flex-direction: column;
+        }
+        .project-header {
+          flex-direction: column;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr;
+        }
+      }
     </style>
-</head>
-<body>
+  </head>
+  <body>
     <div class="page">
+      <header>
+        <h1>Patrick Paidla</h1>
+        <div class="role">Software Developer</div>
+        <div class="contact-row">
+          <span>Tallinn, Estonia</span>
+          <span>(+372) 5462-9014</span>
+          <a href="mailto:patricpaidla@gmail.com">patricpaidla@gmail.com</a>
+          <a href="https://github.com/Pilves" target="_blank"
+            >github.com/Pilves</a
+          >
+        </div>
+      </header>
 
-        <header>
-            <h1>Patrick Paidla</h1>
-            <div class="role">Software Developer</div>
-            <div class="contact-row">
-                <span>Tallinn, Estonia</span>
-                <span>(+372) 5462-9014</span>
-                <a href="mailto:patricpaidla@gmail.com">patricpaidla@gmail.com</a>
-                <a href="https://github.com/Pilves" target="_blank">github.com/Pilves</a>
-            </div>
-        </header>
+      <section>
+        <h2>About</h2>
+        <p style="font-size: 15px; color: #374151; max-width: 640px">
+          kood/Jõhvi graduate with cybersecurity focus (2026). Before code, I
+          ran a cafe for four years and built a wholesale chai brand from
+          scratch. I build functional tools for problems I'm actually having.
+        </p>
+      </section>
 
-        <section>
-            <h2>About</h2>
-            <p style="font-size: 15px; color: #374151; max-width: 640px;">
-                kood/Jõhvi graduate (2026). Before code, I ran a cafe for four years and built a wholesale chai brand from scratch. I tend to build tools for problems I'm actually having.
+      <section>
+        <h2>Skills</h2>
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <p>JavaScript, Python, Java · working knowledge of Go, C++</p>
+          </div>
+          <div class="skill-group">
+            <h3>Frontend</h3>
+            <p>React, Svelte, HTML/CSS</p>
+          </div>
+          <div class="skill-group">
+            <h3>Backend</h3>
+            <p>
+              Spring Boot, Node.js, Express, FastAPI, REST APIs, WebSockets,
+              MQTT
             </p>
-        </section>
+          </div>
+          <div class="skill-group">
+            <h3>Databases & Infrastructure</h3>
+            <p>PostgreSQL, SQLite, Docker, Prometheus/Grafana/Loki, SOPS/age</p>
+          </div>
+          <div class="skill-group">
+            <h3>Embedded</h3>
+            <p>ESP32, BLE/NimBLE, Arduino/ESP-IDF, RP2040</p>
+          </div>
+          <div class="skill-group">
+            <h3>Systems</h3>
+            <p>Linux, Git, Neovim, Tmux, ZMK/QMK firmware</p>
+          </div>
+        </div>
+      </section>
 
-        <section>
-            <h2>Skills</h2>
-            <div class="skills-grid">
-                <div class="skill-group">
-                    <h3>Languages</h3>
-                    <p>JavaScript, Python, Kotlin, Java · working knowledge of Go, TypeScript, C++</p>
-                </div>
-                <div class="skill-group">
-                    <h3>Frontend & Mobile</h3>
-                    <p>React, Svelte, HTML/CSS, Jetpack Compose</p>
-                </div>
-                <div class="skill-group">
-                    <h3>Backend</h3>
-                    <p>Spring Boot, Node.js, Express, FastAPI, REST APIs, WebSockets, MQTT</p>
-                </div>
-                <div class="skill-group">
-                    <h3>Databases & Infrastructure</h3>
-                    <p>PostgreSQL, SQLite, Docker, Prometheus/Grafana/Loki, SOPS/age</p>
-                </div>
-                <div class="skill-group">
-                    <h3>Embedded</h3>
-                    <p>ESP32, CAN bus (TWAI), BLE/NimBLE, Arduino/ESP-IDF, OTA updates</p>
-                </div>
-                <div class="skill-group">
-                    <h3>Systems</h3>
-                    <p>Linux (Arch), Git, Neovim, Tmux, ZMK/QMK firmware, shell scripting</p>
-                </div>
+      <section>
+        <h2>Projects</h2>
+
+        <div class="project">
+          <div class="project-header">
+            <div class="project-name">ESP32 CAN Bus Firmware</div>
+          </div>
+          <div class="project-tech">
+            C++ · Arduino/ESP-IDF · TWAI (CAN bus) · BLE/NimBLE · MQTT · OTA
+          </div>
+          <div class="project-desc">
+            ESP32 board (LILYGO T-CAN485) reading automotive CAN bus data. It
+            listens to 11 targeted frame IDs on a Nissan Leaf - pack voltage,
+            current, SoC, gear selector, OBC status and queries an OBD2 BLE
+            adapter via NimBLE for odometer and speed. ESP publishes to MQTT. OTA
+            is power-aware: the board deep-sleeps normally. an MQTT command
+            opens a 3-minute ArduinoOTA window, then it resumes sleep.
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-header">
+            <div class="project-name">Home Energy Management</div>
+          </div>
+          <div class="project-tech">
+            Python · FastAPI · asyncio · SQLite · MQTT · Shelly API · Elering
+            API
+          </div>
+          <div class="project-desc">
+            Price-aware home energy automation. A FastAPI service reads EV
+            battery state and heat pump status from MQTT, fetches Estonian spot
+            electricity prices from the Elering API, and schedules charging and
+            heating windows in the cheapest hours before user-set deadlines.
+            Controls a Shelly smart plug and reads a Shelly Pro 3EM energy
+            monitor via WebSocket. Web dashboard with real-time power logging to
+            SQLite.
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-header">
+            <div class="project-name">Homelab</div>
+          </div>
+          <div class="project-tech">
+            Docker Compose · Tailscale · Caddy · Prometheus · Grafana · Loki ·
+            SOPS/age · Home Assistant · Zigbee2MQTT
+          </div>
+          <div class="project-desc">
+            Five-node homelab meshed via Tailscale. Pi 5 runs the Docker stack:
+            Gitea, Caddy, WireGuard, Prometheus/Grafana/Loki. A separate
+            Rockchip board runs Home Assistant with Zigbee2MQTT, Mosquitto, and
+            Shelly integrations. Pi 2 handles DNS.
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-header">
+            <div class="project-name">CHAIDLA Admin</div>
+          </div>
+          <div class="project-tech">TypeScript · Node.js · Docker</div>
+          <div class="project-desc">
+            Internal tool I built to run my sticky chai business. Ingredient
+            cost tracking with batch weight calculation, supplies inventory,
+            editable pricing and labor settings. Production pipeline from
+            sourcing through to per-kilo cost breakdown. Replaced a mess of
+            spreadsheets and is used daily.
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-header">
+            <div class="project-name">
+              <a href="https://github.com/Pilves/synapse" target="_blank"
+                >Synapse</a
+              >
             </div>
-        </section>
+          </div>
+          <div class="project-tech">Kotlin · Jetpack Compose · Android</div>
+          <div class="project-desc">
+            Android overlay app that captures handwriting and transcribes it to
+            Obsidian via LLM. Floating canvas over any app, Catmull-Rom stroke
+            smoothing, palm rejection, Mermaid diagram conversion from
+            hand-drawn flowcharts. Supports Gemini, Claude, OpenAI, and local
+            Ollama with separate providers for vision vs. text. AES-256-GCM
+            encrypted key storage, offline retry queue.
+          </div>
+        </div>
+      </section>
 
-        <section>
-            <h2>Projects</h2>
+      <section>
+        <h2>Experience</h2>
 
-            <div class="project">
-                <div class="project-header">
-                    <div class="project-name">ESP32 CAN Bus Firmware</div>
-                </div>
-                <div class="project-tech">C++ · Arduino/ESP-IDF · TWAI (CAN bus) · BLE/NimBLE · MQTT · OTA</div>
-                <div class="project-desc">
-                    Two ESP32 boards (LILYGO T-CAN485) reading automotive CAN bus data. One listens to 11 targeted frame IDs on a Nissan Leaf — pack voltage, current, SoC, gear selector, OBC status — and queries an OBD2 BLE adapter via NimBLE for odometer and speed. The other reads a Nibe F470 heat pump via nibegw. Both publish to MQTT. OTA is power-aware: the board deep-sleeps normally; an MQTT command opens a 3-minute ArduinoOTA window, then it resumes sleep.
-                </div>
-            </div>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Founder — CHAIDLA Sticky Chai</span>
+            <span class="entry-meta">2023 – Present · Tallinn</span>
+          </div>
+          <div class="entry-subtitle">
+            Estonia's first locally produced sticky chai brand
+          </div>
+          <ul>
+            <li>
+              Built B2B supply chain: sourcing, producing ~20kg monthly, selling
+              wholesale to ~10 cafes
+            </li>
+            <li>
+              Handle all production, sales, sourcing, and brand development solo
+            </li>
+            <li>
+              Built a custom admin dashboard (TypeScript) for ingredient
+              costing, batch tracking, and supply management
+            </li>
+          </ul>
+        </div>
 
-            <div class="project">
-                <div class="project-header">
-                    <div class="project-name">Home Energy Management</div>
-                </div>
-                <div class="project-tech">Python · FastAPI · asyncio · SQLite · MQTT · Shelly API · Elering API</div>
-                <div class="project-desc">
-                    Price-aware home energy automation. A FastAPI service reads EV battery state and heat pump status from MQTT, fetches Estonian spot electricity prices from the Elering API, and schedules charging and heating windows in the cheapest hours before user-set deadlines. Controls a Shelly smart plug and reads a Shelly Pro 3EM energy monitor via WebSocket. Web dashboard with real-time power logging to SQLite. Runs as systemd services on an ARM64 board.
-                </div>
-            </div>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Manager — Brick Coffee Roastery</span>
+            <span class="entry-meta">May – Dec 2025 · Tallinn</span>
+          </div>
+          <ul>
+            <li>
+              Managed daily operations and workflow systems for a specialty
+              roastery
+            </li>
+            <li>
+              Designed and implemented service workflows for consistency and
+              efficiency
+            </li>
+          </ul>
+        </div>
 
-            <div class="project">
-                <div class="project-header">
-                    <div class="project-name">Homelab</div>
-                </div>
-                <div class="project-tech">Docker Compose · Go · Tailscale · Caddy · Prometheus · Grafana · Loki · SOPS/age · Home Assistant · Zigbee2MQTT</div>
-                <div class="project-desc">
-                    Five-node homelab meshed via Tailscale. Pi 5 runs the Docker stack: Gitea, Caddy, WireGuard, Prometheus/Grafana/Loki, and ChirpStack LoRaWAN. A separate ARM64 board runs Home Assistant with Zigbee2MQTT, Mosquitto, and Shelly integrations. Pi 2 handles DNS. A Go CLI tool decrypts SOPS/age secrets to a transient .env, runs docker compose, then deletes it.
-                </div>
-            </div>
+        <div class="entry">
+          <div class="entry-header">
+            <span class="entry-title">Owner & Founder — HETK Cafe</span>
+            <span class="entry-meta">2019 – 2023 (4 years) · Tallinn</span>
+          </div>
+          <ul>
+            <li>
+              Built and operated a cafe from concept to daily operations;
+              managed hiring, suppliers, finances
+            </li>
+          </ul>
+        </div>
+      </section>
 
-            <div class="project">
-                <div class="project-header">
-                    <div class="project-name">CHAIDLA Admin</div>
-                </div>
-                <div class="project-tech">TypeScript · Node.js · Docker</div>
-                <div class="project-desc">
-                    Internal tool I built to run my sticky chai business. Ingredient cost tracking with batch weight calculation, supplies inventory, editable pricing and labor settings. Production pipeline from sourcing through to per-kilo cost breakdown. Replaced a mess of spreadsheets and is used daily.
-                </div>
-            </div>
+      <section>
+        <h2>Education</h2>
+        <div class="edu-entry">
+          <div class="entry-header">
+            <span class="entry-title">Full-Stack Mastery — kood/Jõhvi</span>
+            <span class="entry-meta">Sep 2024 – Apr 2026</span>
+          </div>
+          <div class="entry-subtitle">
+            Peer-to-peer program (42/École 42 model) covering Coding Fundamentals, Applications Development, and Cybersecurity — 1,087 hours total, 100% completion. All projects peer-reviewed and audited.
+          </div>
+        </div>
+      </section>
 
-            <div class="project">
-                <div class="project-header">
-                    <div class="project-name"><a href="https://github.com/Pilves/synapse" target="_blank">Synapse</a></div>
-                </div>
-                <div class="project-tech">Kotlin · Jetpack Compose · Android</div>
-                <div class="project-desc">
-                    Android overlay app that captures handwriting and transcribes it to Obsidian via LLM. Floating canvas over any app, Catmull-Rom stroke smoothing, palm rejection, Mermaid diagram conversion from hand-drawn flowcharts. Supports Gemini, Claude, OpenAI, and local Ollama with separate providers for vision vs. text. AES-256-GCM encrypted key storage, offline retry queue.
-                </div>
-            </div>
+      <section>
+        <h2>Languages</h2>
+        <div class="lang-list">
+          <span class="lang-tag"
+            >English <span class="level">fluent</span></span
+          >
+          <span class="lang-tag"
+            >Estonian <span class="level">native</span></span
+          >
+          <span class="lang-tag"
+            >Russian <span class="level">intermediate</span></span
+          >
+          <span class="lang-tag">French <span class="level">basic</span></span>
+        </div>
+      </section>
 
-        </section>
-
-        <section>
-            <h2>Experience</h2>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <span class="entry-title">Founder — CHAIDLA Sticky Chai</span>
-                    <span class="entry-meta">2023 – Present · Tallinn</span>
-                </div>
-                <div class="entry-subtitle">Estonia's first locally produced sticky chai brand</div>
-                <ul>
-                    <li>Built B2B supply chain: sourcing, producing ~20kg monthly, selling wholesale to ~10 cafes</li>
-                    <li>Handle all production, sales, sourcing, and brand development solo</li>
-                    <li>Built a custom admin dashboard (TypeScript) for ingredient costing, batch tracking, and supply management</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <span class="entry-title">Manager — Brick Coffee Roastery</span>
-                    <span class="entry-meta">May – Dec 2025 · Tallinn</span>
-                </div>
-                <ul>
-                    <li>Managed daily operations and workflow systems for a specialty roastery</li>
-                    <li>Designed and implemented service workflows for consistency and efficiency</li>
-                </ul>
-            </div>
-
-            <div class="entry">
-                <div class="entry-header">
-                    <span class="entry-title">Owner & Founder — HETK Cafe</span>
-                    <span class="entry-meta">2019 – 2023 (4 years) · Tallinn</span>
-                </div>
-                <ul>
-                    <li>Built and operated a cafe from concept to daily operations; managed hiring, suppliers, finances</li>
-                </ul>
-            </div>
-
-        </section>
-
-        <section>
-            <h2>Education</h2>
-            <div class="edu-entry">
-                <div class="entry-header">
-                    <span class="entry-title">Full Stack Engineering — kood/Jõhvi</span>
-                    <span class="entry-meta">2024 – 2026</span>
-                </div>
-                <div class="entry-subtitle">Intensive peer-to-peer coding program (42/École 42 model). All projects go through mandatory peer code reviews and audits.</div>
-            </div>
-        </section>
-
-        <section>
-            <h2>Languages</h2>
-            <div class="lang-list">
-                <span class="lang-tag">English <span class="level">fluent</span></span>
-                <span class="lang-tag">Estonian <span class="level">native</span></span>
-                <span class="lang-tag">Russian <span class="level">intermediate</span></span>
-                <span class="lang-tag">French <span class="level">basic</span></span>
-            </div>
-        </section>
-
-        <section>
-            <h2>Other</h2>
-            <div class="achievements">
-                <span class="badge">National Latte Art Champion 2017 & 2020</span>
-                <span class="badge">Lead Judge — National Barista Championships</span>
-
-            </div>
-        </section>
-
+      <section>
+        <h2>Other</h2>
+        <div class="achievements">
+          <span class="badge">National Latte Art Champion 2017 & 2020</span>
+          <span class="badge">Lead Judge — National Barista Championships</span>
+        </div>
+      </section>
     </div>
-</body>
+  </body>
 </html>
