@@ -312,18 +312,20 @@
           <span>Tallinn, Estonia</span>
           <span>(+372) 5462-9014</span>
           <a href="mailto:patricpaidla@gmail.com">patricpaidla@gmail.com</a>
-          <a href="https://github.com/Pilves" target="_blank"
-            >github.com/Pilves</a
-          >
+          <a href="https://github.com/Pilves" target="_blank">github.com/Pilves</a>
         </div>
       </header>
 
       <section>
         <h2>About</h2>
         <p style="font-size: 15px; color: #374151; max-width: 640px">
-          kood/Jõhvi graduate with cybersecurity focus (2026). Before code, I
-          ran a cafe for four years and built a wholesale chai brand from
-          scratch. I build functional tools for problems I'm actually having.
+          kood/Jõhvi graduate (2026) who came to programming after running a
+          cafe and building a wholesale chai brand from scratch. I build things
+          end to end — an Android launcher designed around how I actually use my
+          phone, a home energy system that schedules EV charging around
+          electricity prices, a business tool that replaced my spreadsheets and
+          runs my production pipeline daily. I prefer to own a problem fully
+          rather than hand it off half-solved.
         </p>
       </section>
 
@@ -332,7 +334,7 @@
         <div class="skills-grid">
           <div class="skill-group">
             <h3>Languages</h3>
-            <p>JavaScript, Python, Java · working knowledge of Go, C++</p>
+            <p>JavaScript, Python, Kotlin, Java · working knowledge of Go</p>
           </div>
           <div class="skill-group">
             <h3>Frontend</h3>
@@ -340,22 +342,11 @@
           </div>
           <div class="skill-group">
             <h3>Backend</h3>
-            <p>
-              Spring Boot, Node.js, Express, FastAPI, REST APIs, WebSockets,
-              MQTT
-            </p>
+            <p>Node.js, Express, FastAPI, Spring Boot, REST APIs</p>
           </div>
           <div class="skill-group">
-            <h3>Databases & Infrastructure</h3>
-            <p>PostgreSQL, SQLite, Docker, Prometheus/Grafana/Loki, SOPS/age</p>
-          </div>
-          <div class="skill-group">
-            <h3>Embedded</h3>
-            <p>ESP32, BLE/NimBLE, Arduino/ESP-IDF, RP2040</p>
-          </div>
-          <div class="skill-group">
-            <h3>Systems</h3>
-            <p>Linux, Git, Neovim, Tmux, ZMK/QMK firmware</p>
+            <h3>Infrastructure</h3>
+            <p>PostgreSQL, SQLite, Docker, Linux, Git</p>
           </div>
         </div>
       </section>
@@ -365,53 +356,21 @@
 
         <div class="project">
           <div class="project-header">
-            <div class="project-name">ESP32 CAN Bus Firmware</div>
+            <div class="project-name">
+              <a href="https://github.com/Pilves/parem-launcher" target="_blank"
+                >Parem Launcher</a
+              >
+            </div>
           </div>
-          <div class="project-tech">
-            C++ · Arduino/ESP-IDF · TWAI (CAN bus) · BLE/NimBLE · MQTT · OTA
-          </div>
+          <div class="project-tech">Kotlin · Android</div>
           <div class="project-desc">
-            ESP32 board (LILYGO T-CAN485) reading automotive CAN bus data. It
-            listens to 11 targeted frame IDs on a Nissan Leaf - pack voltage,
-            current, SoC, gear selector, OBC status and queries an OBD2 BLE
-            adapter via NimBLE for odometer and speed. ESP publishes to MQTT. OTA
-            is power-aware: the board deep-sleeps normally. an MQTT command
-            opens a 3-minute ArduinoOTA window, then it resumes sleep.
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <div class="project-name">Home Energy Management</div>
-          </div>
-          <div class="project-tech">
-            Python · FastAPI · asyncio · SQLite · MQTT · Shelly API · Elering
-            API
-          </div>
-          <div class="project-desc">
-            Price-aware home energy automation. A FastAPI service reads EV
-            battery state and heat pump status from MQTT, fetches Estonian spot
-            electricity prices from the Elering API, and schedules charging and
-            heating windows in the cheapest hours before user-set deadlines.
-            Controls a Shelly smart plug and reads a Shelly Pro 3EM energy
-            monitor via WebSocket. Web dashboard with real-time power logging to
-            SQLite.
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <div class="project-name">Homelab</div>
-          </div>
-          <div class="project-tech">
-            Docker Compose · Tailscale · Caddy · Prometheus · Grafana · Loki ·
-            SOPS/age · Home Assistant · Zigbee2MQTT
-          </div>
-          <div class="project-desc">
-            Five-node homelab meshed via Tailscale. Pi 5 runs the Docker stack:
-            Gitea, Caddy, WireGuard, Prometheus/Grafana/Loki. A separate
-            Rockchip board runs Home Assistant with Zigbee2MQTT, Mosquitto, and
-            Shelly integrations. Pi 2 handles DNS.
+            Forked a minimal Android launcher and rebuilt it into something
+            substantially more capable. The search bar handles app search,
+            arithmetic, dialer, web search, and bang commands from a single
+            input. Added a full digital wellbeing system — timed focus sessions
+            that lock everything except a whitelist, per-app time limits, and a
+            7-day usage chart. Supports widgets, gesture shortcuts, icon packs,
+            and full settings backup to a file. Actively maintained; used daily.
           </div>
         </div>
 
@@ -421,30 +380,59 @@
           </div>
           <div class="project-tech">TypeScript · Node.js · Docker</div>
           <div class="project-desc">
-            Internal tool I built to run my sticky chai business. Ingredient
-            cost tracking with batch weight calculation, supplies inventory,
-            editable pricing and labor settings. Production pipeline from
-            sourcing through to per-kilo cost breakdown. Replaced a mess of
-            spreadsheets and is used daily.
+            Internal tool I built to run my sticky chai business. Tracks
+            ingredient costs with batch weight calculations, manages supplies
+            inventory, and handles the production pipeline from sourcing through
+            to per-kilo cost breakdown. Replaced a collection of spreadsheets;
+            used every working day.
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-header">
+            <div class="project-name">Home Energy Management</div>
+          </div>
+          <div class="project-tech">Python · FastAPI · SQLite</div>
+          <div class="project-desc">
+            Automated system that schedules EV charging and heat pump usage
+            around the cheapest hours of the day. Reads live power data from a
+            smart meter, fetches Estonian spot electricity prices from the
+            national grid API, and controls a smart plug — all working toward a
+            deadline the user sets. Web dashboard with real-time power logging.
           </div>
         </div>
 
         <div class="project">
           <div class="project-header">
             <div class="project-name">
-              <a href="https://github.com/Pilves/synapse" target="_blank"
-                >Synapse</a
+              <a href="https://github.com/Pilves/invisibits" target="_blank"
+                >InvisiBits</a
               >
             </div>
           </div>
-          <div class="project-tech">Kotlin · Jetpack Compose · Android</div>
+          <div class="project-tech">JavaScript · Node.js</div>
           <div class="project-desc">
-            Android overlay app that captures handwriting and transcribes it to
-            Obsidian via LLM. Floating canvas over any app, Catmull-Rom stroke
-            smoothing, palm rejection, Mermaid diagram conversion from
-            hand-drawn flowcharts. Supports Gemini, Claude, OpenAI, and local
-            Ollama with separate providers for vision vs. text. AES-256-GCM
-            encrypted key storage, offline retry queue.
+            Steganography tool that hides messages inside images and audio files
+            — embedded in the data in a way that's invisible to the eye but
+            fully recoverable. Supports password encryption and compression.
+            Also built a detection side: statistical analysis and visual tooling
+            to identify whether an image has been modified. Runs in the browser
+            for images; audio handled server-side.
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-header">
+            <div class="project-name">ESP32 CAN Bus Firmware</div>
+          </div>
+          <div class="project-tech">C++ · Arduino · ESP-IDF</div>
+          <div class="project-desc">
+            Firmware for a board that reads live data from a Nissan Leaf's
+            internal car network — battery level, current, charge state, gear,
+            charger status — plus speed and odometer from a Bluetooth OBD
+            adapter. Publishes everything over the network to a home dashboard.
+            Supports remote firmware updates: a command opens a short upload
+            window, then the board returns to sleep to save power.
           </div>
         </div>
       </section>
@@ -469,8 +457,8 @@
               Handle all production, sales, sourcing, and brand development solo
             </li>
             <li>
-              Built a custom admin dashboard (TypeScript) for ingredient
-              costing, batch tracking, and supply management
+              Built a custom admin tool for ingredient costing, batch tracking,
+              and supply management
             </li>
           </ul>
         </div>
@@ -514,7 +502,10 @@
             <span class="entry-meta">Sep 2024 – Apr 2026</span>
           </div>
           <div class="entry-subtitle">
-            Peer-to-peer program (42/École 42 model) covering Coding Fundamentals, Applications Development, and Cybersecurity — 1,087 hours total, 100% completion. All projects peer-reviewed and audited.
+            Peer-to-peer program (42/École 42 model) covering Coding
+            Fundamentals, Applications Development, and Cybersecurity — 1,087
+            hours total, 100% completion. All projects peer-reviewed and
+            audited.
           </div>
         </div>
       </section>
@@ -538,7 +529,7 @@
       <section>
         <h2>Other</h2>
         <div class="achievements">
-          <span class="badge">National Latte Art Champion 2017 & 2020</span>
+          <span class="badge">National Latte Art Champion 2017 &amp; 2020</span>
           <span class="badge">Lead Judge — National Barista Championships</span>
         </div>
       </section>
