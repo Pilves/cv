@@ -230,7 +230,7 @@
       <section>
         <h2>About</h2>
         <p style="font-size: 15px; color: #374151; max-width: 640px">
-          kood/Jõhvi graduate (2026) who came to programming after running a cafe and building a wholesale chai brand from scratch. I build things end to end — an Android launcher designed around how I actually use my phone, a home energy system that schedules EV charging around electricity prices, a business tool that replaced my spreadsheets and runs my production pipeline daily. I prefer to own a problem fully rather than hand it off half-solved.
+          kood/Jõhvi graduate (2026) who came to programming after running a cafe and building a wholesale chai brand from scratch. I build things end to end — an Android app that turns handwriting into LLM-transcribed notes, a home energy system that schedules EV charging around electricity prices, a business tool that replaced my spreadsheets and runs my production pipeline daily. I prefer to own a problem fully rather than hand it off half-solved.
         </p>
       </section>
 
@@ -243,21 +243,33 @@
           </div>
           <div class="skill-group">
             <h3>Frontend</h3>
-            <p>React, Svelte, HTML/CSS</p>
+            <p>React, Next.js, Svelte, HTML/CSS</p>
           </div>
           <div class="skill-group">
             <h3>Backend</h3>
-            <p>Node.js, Express, FastAPI, Spring Boot, REST APIs</p>
+            <p>Node.js, Express, FastAPI, Spring Boot, REST and LLM APIs</p>
           </div>
           <div class="skill-group">
             <h3>Infrastructure</h3>
-            <p>PostgreSQL, SQLite, Docker, Linux, Git</p>
+            <p>PostgreSQL, SQLite, Docker, Linux, Git, CI (GitHub Actions, self-hosted Gitea runners)</p>
           </div>
         </div>
       </section>
 
       <section>
         <h2>Projects</h2>
+
+        <div class="project">
+          <div class="project-header">
+            <div class="project-name">
+              <a href="https://github.com/Pilves/synapse" target="_blank">Synapse</a>
+            </div>
+          </div>
+          <div class="project-tech">Kotlin · Android</div>
+          <div class="project-desc">
+            Handwriting capture app: scribble a note in a floating overlay over any app, and an LLM transcribes it into clean markdown in an Obsidian vault. Works with Claude, Gemini, OpenAI, or local Ollama; converts hand-drawn flowcharts into Mermaid diagrams. Handles the unglamorous parts properly — encrypted API key storage, offline retry queue, per-sync cost tracking, palm rejection, stroke smoothing. Sole author, 400+ commits, CI via GitHub Actions.
+          </div>
+        </div>
 
         <div class="project">
           <div class="project-header">
@@ -275,7 +287,7 @@
           <div class="project-header">
             <div class="project-name">CHAIDLA Admin</div>
           </div>
-          <div class="project-tech">TypeScript · Node.js · Docker</div>
+          <div class="project-tech">TypeScript · Next.js · Docker</div>
           <div class="project-desc">
             Internal tool I built to run my sticky chai business. Tracks ingredient costs with batch weight calculations, manages supplies inventory, and handles the production pipeline from sourcing through to per-kilo cost breakdown. Replaced a collection of spreadsheets; used every working day.
           </div>
@@ -285,33 +297,12 @@
           <div class="project-header">
             <div class="project-name">Home Energy Management</div>
           </div>
-          <div class="project-tech">Python · FastAPI · SQLite</div>
+          <div class="project-tech">Python · FastAPI · C++ · ESP32</div>
           <div class="project-desc">
-            Automated system that schedules EV charging and heat pump usage around the cheapest hours of the day. Reads live power data from a smart meter, fetches Estonian spot electricity prices from the national grid API, and controls a smart plug — all working toward a deadline the user sets. Web dashboard with real-time power logging.
+            Started as custom ESP32 firmware reading my Nissan Leaf's CAN bus — battery level, current, charge state — and grew into a system that runs the whole house's energy use. Fetches Estonian spot electricity prices from the national grid API, reads live power data from a smart meter, and schedules EV charging and heat pump usage into the cheapest hours, working toward a deadline the user sets. Web dashboard with real-time power logging; the firmware updates over the air.
           </div>
         </div>
 
-        <div class="project">
-          <div class="project-header">
-            <div class="project-name">
-              <a href="https://github.com/Pilves/invisibits" target="_blank">InvisiBits</a>
-            </div>
-          </div>
-          <div class="project-tech">JavaScript · Node.js</div>
-          <div class="project-desc">
-            Steganography tool that hides messages inside images and audio files — embedded in the data in a way that's invisible to the eye but fully recoverable. Supports password encryption and compression. Also built a detection side: statistical analysis and visual tooling to identify whether an image has been modified. Runs in the browser for images; audio handled server-side.
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <div class="project-name">ESP32 CAN Bus Firmware</div>
-          </div>
-          <div class="project-tech">C++ · Arduino · ESP-IDF</div>
-          <div class="project-desc">
-            Firmware for a board that reads live data from a Nissan Leaf's internal car network — battery level, current, charge state, gear, charger status — plus speed and odometer from a Bluetooth OBD adapter. Publishes everything over the network to a home dashboard. Supports remote firmware updates: a command opens a short upload window, then the board returns to sleep to save power.
-          </div>
-        </div>
       </section>
 
       <section>
