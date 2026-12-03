@@ -321,8 +321,9 @@
         <p style="font-size: 15px; color: #374151; max-width: 640px">
           kood/Jõhvi graduate (2026) who came to programming after running a
           cafe and building a wholesale chai brand from scratch. I build things
-          end to end — an Android launcher designed around how I actually use my
-          phone, a home energy system that schedules EV charging around
+          end to end. My largest project, Staatus, is a multi-tenant scheduling
+          platform now live in production. Others include an Android launcher
+          designed around how I actually use my phone, a home energy system that schedules EV charging around
           electricity prices, a business tool that replaced my spreadsheets and
           runs my production pipeline daily. I prefer to own a problem fully
           rather than hand it off half-solved.
@@ -334,25 +335,44 @@
         <div class="skills-grid">
           <div class="skill-group">
             <h3>Languages</h3>
-            <p>JavaScript, Python, Kotlin, Java · working knowledge of Go</p>
+            <p>TypeScript, JavaScript, Python, Kotlin, Java · working knowledge of Go</p>
           </div>
           <div class="skill-group">
             <h3>Frontend</h3>
-            <p>React, Svelte, HTML/CSS</p>
+            <p>React, Next.js, React Native, Svelte, HTML/CSS</p>
           </div>
           <div class="skill-group">
             <h3>Backend</h3>
-            <p>Node.js, Express, FastAPI, Spring Boot, REST APIs</p>
+            <p>Node.js, Express, FastAPI, Spring Boot, REST APIs, MCP</p>
           </div>
           <div class="skill-group">
             <h3>Infrastructure</h3>
-            <p>PostgreSQL, SQLite, Docker, Linux, Git</p>
+            <p>PostgreSQL (row-level security), SQLite, Docker, GitHub Actions, Linux, Git</p>
           </div>
         </div>
       </section>
 
       <section>
         <h2>Projects</h2>
+
+        <div class="project">
+          <div class="project-header">
+            <div class="project-name">
+              <a href="https://staatus.work" target="_blank">Staatus</a>
+            </div>
+          </div>
+          <div class="project-tech">TypeScript · Next.js · PostgreSQL · React Native</div>
+          <div class="project-desc">
+            Multi-tenant platform for shift scheduling, attendance and tasks,
+            live in production and open source (MIT). Postgres row-level
+            security keeps each business's data separate in the database
+            itself, and the app connects through a least-privilege role that
+            can't bypass it. The iOS/Android app signs in with OAuth 2.1 + PKCE
+            and works through an MCP endpoint. Releases are built in CI, signed
+            with Sigstore and promoted to production only after my approval.
+            English and Estonian.
+          </div>
+        </div>
 
         <div class="project">
           <div class="project-header">
@@ -392,13 +412,15 @@
           <div class="project-header">
             <div class="project-name">Home Energy Management</div>
           </div>
-          <div class="project-tech">Python · FastAPI · SQLite</div>
+          <div class="project-tech">Python · FastAPI · SQLite · C++ · ESP32</div>
           <div class="project-desc">
             Automated system that schedules EV charging and heat pump usage
             around the cheapest hours of the day. Reads live power data from a
             smart meter, fetches Estonian spot electricity prices from the
             national grid API, and controls a smart plug — all working toward a
-            deadline the user sets. Web dashboard with real-time power logging.
+            deadline the user sets. Custom ESP32 firmware reads my Nissan Leaf's
+            CAN bus (battery level, current, charge state) and updates over the
+            air. Web dashboard with real-time power logging.
           </div>
         </div>
 
@@ -418,21 +440,6 @@
             Also built a detection side: statistical analysis and visual tooling
             to identify whether an image has been modified. Runs in the browser
             for images; audio handled server-side.
-          </div>
-        </div>
-
-        <div class="project">
-          <div class="project-header">
-            <div class="project-name">ESP32 CAN Bus Firmware</div>
-          </div>
-          <div class="project-tech">C++ · Arduino · ESP-IDF</div>
-          <div class="project-desc">
-            Firmware for a board that reads live data from a Nissan Leaf's
-            internal car network — battery level, current, charge state, gear,
-            charger status — plus speed and odometer from a Bluetooth OBD
-            adapter. Publishes everything over the network to a home dashboard.
-            Supports remote firmware updates: a command opens a short upload
-            window, then the board returns to sleep to save power.
           </div>
         </div>
       </section>
